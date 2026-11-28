@@ -1,0 +1,40 @@
+{
+  "n_rows": 5000,
+  "n_unique_reviews": 37,
+  "rows_per_unique_text_mean": 135.1,
+  "texts_with_more_than_one_label": 0,
+  "rating_range_per_label": {
+    "Negative": [
+      1.0,
+      2.9
+    ],
+    "Neutral": [
+      2.9,
+      3.8
+    ],
+    "Positive": [
+      3.8,
+      5.0
+    ]
+  },
+  "depth2_tree_on_rating_accuracy": 0.9804,
+  "cuisines_per_restaurant": 10.0,
+  "cities_per_restaurant": 8.0,
+  "random_split": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "f1_negative": 1.0,
+    "f1_neutral": 1.0,
+    "f1_positive": 1.0
+  },
+  "random_split_test_texts_seen_in_train": 1.0,
+  "grouped_split_macro_f1_mean": 0.5447,
+  "grouped_split_macro_f1_runs": [
+    0.5765,
+    0.3661,
+    0.5806,
+    0.8173,
+    0.383
+  ],
+  "grouped_split_note": "test reviews never seen in train; only ~9 unique texts per test fold so this is very noisy"
+}

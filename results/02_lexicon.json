@@ -1,0 +1,101 @@
+{
+  "label_counts_train": {
+    "Positive": 5137,
+    "Negative": 1673,
+    "Neutral": 1534
+  },
+  "label_counts_test": {
+    "Positive": 1285,
+    "Negative": 418,
+    "Neutral": 383
+  },
+  "spearman_vs_stars_test": {
+    "vader": 0.5565,
+    "vader_food": 0.5672,
+    "textblob": 0.583
+  },
+  "test": {
+    "vader_default_thr": {
+      "accuracy": 0.7191,
+      "macro_f1": 0.5362,
+      "f1_negative": 0.6953,
+      "f1_neutral": 0.08,
+      "f1_positive": 0.8332,
+      "macro_f1_ci": [
+        0.5164,
+        0.5564
+      ]
+    },
+    "vader_tuned_thr": {
+      "accuracy": 0.7023,
+      "macro_f1": 0.6188,
+      "f1_negative": 0.7358,
+      "f1_neutral": 0.3133,
+      "f1_positive": 0.8071,
+      "macro_f1_ci": [
+        0.5973,
+        0.64
+      ],
+      "thresholds_neg_pos": [
+        0.0,
+        0.75
+      ]
+    },
+    "vader_food_default_thr": {
+      "accuracy": 0.7296,
+      "macro_f1": 0.5465,
+      "f1_negative": 0.727,
+      "f1_neutral": 0.0745,
+      "f1_positive": 0.838,
+      "macro_f1_ci": [
+        0.5284,
+        0.5654
+      ]
+    },
+    "vader_food_tuned_thr": {
+      "accuracy": 0.7114,
+      "macro_f1": 0.6262,
+      "f1_negative": 0.7491,
+      "f1_neutral": 0.3164,
+      "f1_positive": 0.8132,
+      "macro_f1_ci": [
+        0.6045,
+        0.6471
+      ],
+      "thresholds_neg_pos": [
+        0.0,
+        0.75
+      ]
+    },
+    "textblob_default_thr": {
+      "accuracy": 0.7033,
+      "macro_f1": 0.5461,
+      "f1_negative": 0.6732,
+      "f1_neutral": 0.1441,
+      "f1_positive": 0.8211,
+      "macro_f1_ci": [
+        0.5245,
+        0.567
+      ]
+    },
+    "textblob_tuned_thr": {
+      "accuracy": 0.6918,
+      "macro_f1": 0.6168,
+      "f1_negative": 0.7201,
+      "f1_neutral": 0.3367,
+      "f1_positive": 0.7937,
+      "macro_f1_ci": [
+        0.5948,
+        0.6379
+      ],
+      "thresholds_neg_pos": [
+        0.0,
+        0.2
+      ]
+    }
+  },
+  "test_1star_vader_gt_0.5": {
+    "vader": 0.089,
+    "vader_food": 0.0819
+  }
+}

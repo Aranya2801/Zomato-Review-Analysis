@@ -1,0 +1,34 @@
+{
+  "error_rate": 0.2114,
+  "errors_off_by_one_class": 0.8753,
+  "errors_pos_neg_swap": 55,
+  "errors_involving_neutral": 0.8753,
+  "mcnemar_best_vs_vader_food": {
+    "table": [
+      [
+        1310,
+        335
+      ],
+      [
+        174,
+        267
+      ]
+    ],
+    "stat": 50.29,
+    "p": 1.32e-12
+  },
+  "macro_f1_by_length": {
+    "<=20": 0.6905,
+    "21-40": 0.7071,
+    "41-80": 0.7379,
+    ">80": 0.7083
+  },
+  "n_by_length": {
+    "<=20": 249,
+    "21-40": 699,
+    "41-80": 706,
+    ">80": 432
+  },
+  "accuracy_half_star_reviews": 0.6154,
+  "accuracy_whole_star_reviews": 0.8065
+}

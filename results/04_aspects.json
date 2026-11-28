@@ -1,0 +1,126 @@
+{
+  "coverage": {
+    "food": 0.8323,
+    "service": 0.4244,
+    "ambience": 0.5724,
+    "price": 0.2618,
+    "delivery": 0.357,
+    "hygiene": 0.0501
+  },
+  "spearman_vs_stars": {
+    "food": {
+      "sentence_split": 0.5138,
+      "sentence+contrast_split": 0.5133
+    },
+    "service": {
+      "sentence_split": 0.4478,
+      "sentence+contrast_split": 0.4587
+    },
+    "ambience": {
+      "sentence_split": 0.3476,
+      "sentence+contrast_split": 0.3344
+    },
+    "price": {
+      "sentence_split": 0.3958,
+      "sentence+contrast_split": 0.3943
+    },
+    "delivery": {
+      "sentence_split": 0.4533,
+      "sentence+contrast_split": 0.4425
+    },
+    "hygiene": {
+      "sentence_split": 0.5918,
+      "sentence+contrast_split": 0.5858
+    }
+  },
+  "mean_score_by_label": {
+    "food": {
+      "Negative": -0.11,
+      "Neutral": 0.219,
+      "Positive": 0.408
+    },
+    "service": {
+      "Negative": -0.159,
+      "Neutral": 0.265,
+      "Positive": 0.472
+    },
+    "ambience": {
+      "Negative": 0.026,
+      "Neutral": 0.279,
+      "Positive": 0.439
+    },
+    "price": {
+      "Negative": -0.05,
+      "Neutral": 0.242,
+      "Positive": 0.363
+    },
+    "delivery": {
+      "Negative": -0.075,
+      "Neutral": 0.124,
+      "Positive": 0.28
+    },
+    "hygiene": {
+      "Negative": -0.133,
+      "Neutral": 0.194,
+      "Positive": 0.468
+    }
+  },
+  "ols_r2": 0.3543,
+  "ols_n": 10430,
+  "ols_coefs": {
+    "food_score": {
+      "coef": 1.4004,
+      "ci95": [
+        1.33,
+        1.4709
+      ],
+      "p": 0.0
+    },
+    "service_score": {
+      "coef": 0.6259,
+      "ci95": [
+        0.5459,
+        0.706
+      ],
+      "p": 4.97e-53
+    },
+    "ambience_score": {
+      "coef": 0.2419,
+      "ci95": [
+        0.1621,
+        0.3216
+      ],
+      "p": 2.78e-09
+    },
+    "price_score": {
+      "coef": 0.3806,
+      "ci95": [
+        0.268,
+        0.4932
+      ],
+      "p": 3.49e-11
+    },
+    "delivery_score": {
+      "coef": 0.8086,
+      "ci95": [
+        0.7066,
+        0.9106
+      ],
+      "p": 2.11e-54
+    },
+    "hygiene_score": {
+      "coef": 0.7784,
+      "ci95": [
+        0.5968,
+        0.9599
+      ],
+      "p": 4.37e-17
+    }
+  },
+  "mixed": {
+    "good_food_bad_service_n": 39,
+    "good_food_bad_service_mean_stars": 3.41,
+    "bad_food_good_service_n": 19,
+    "bad_food_good_service_mean_stars": 3.263
+  }
+}

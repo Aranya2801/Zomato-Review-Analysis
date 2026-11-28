@@ -1,54 +1,24 @@
 #!/usr/bin/env python3
+"""Re-run every experiment in order and regenerate results/.
+
+    python run_analysis.py            # everything (~6-7 min on a laptop CPU)
+    python run_analysis.py 03 05      # only some of them
 """
-Quick-run script for Zomato Review Analysis pipeline.
-Usage:  python run_analysis.py
-"""
-import os
+import subprocess
 import sys
+import time
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(__file__))
+EXP = Path(__file__).resolve().parent / "experiments"
+scripts = sorted(p for p in EXP.glob("0*.py"))
+wanted = sys.argv[1:]
+if wanted:
+    scripts = [p for p in scripts if any(p.name.startswith(w) for w in wanted)]
 
-from src.pipeline.sentiment_engine import run_full_pipeline
-from src.pipeline.visualizer import generate_all_charts
-
-def main():
-    print("=" * 65)
-    print("  🍽️  ZOMATO REVIEW ANALYSIS — PIPELINE RUNNER")
-    print("=" * 65)
-
-    enriched_df, report = run_full_pipeline(
-        input_path  = "data/raw/zomato_reviews_raw.csv",
-        output_path = "data/processed/zomato_reviews_enriched.csv",
-        train_ml    = True,
-    )
-
-    print(f"\n{'─'*65}")
-    print(f"  📊 ANALYSIS REPORT")
-    print(f"{'─'*65}")
-    print(f"  Total Reviews   : {report.total_reviews:,}")
-    print(f"  ✅ Positive      : {report.positive_count:,}  ({report.positive_count/report.total_reviews:.1%})")
-    print(f"  ❌ Negative      : {report.negative_count:,}  ({report.negative_count/report.total_reviews:.1%})")
-    print(f"  ⚪ Neutral       : {report.neutral_count:,}  ({report.neutral_count/report.total_reviews:.1%})")
-    print(f"  ⭐ Avg Rating    : {report.avg_rating}")
-    print(f"  📡 Avg VADER     : {report.avg_compound_score}")
-    print(f"\n  Top Positive Keywords:")
-    for word, count in report.top_positive_keywords[:5]:
-        print(f"    • {word:<20} ({count} mentions)")
-    print(f"\n  Top Negative Keywords:")
-    for word, count in report.top_negative_keywords[:5]:
-        print(f"    • {word:<20} ({count} mentions)")
-    print(f"\n  Top Restaurants by Sentiment:")
-    for i, (rest, score) in enumerate(list(report.restaurant_scores.items())[:5], 1):
-        print(f"    {i}. {rest:<30} score={score:+.3f}")
-
-    print(f"\n{'─'*65}")
-    print("  📈 Generating visualizations...")
-    saved = generate_all_charts(enriched_df, output_dir="assets/")
-    print(f"  ✅ {len(saved)} charts saved to assets/")
-    print(f"{'─'*65}")
-    print("\n  🚀 Launch dashboard:  streamlit run dashboard/app.py")
-    print("=" * 65)
-
-
-if __name__ == "__main__":
-    main()
+for p in scripts:
+    print(f"\n=== {p.name} ===", flush=True)
+    t0 = time.time()
+    r = subprocess.run([sys.executable, p.name], cwd=EXP)
+    if r.returncode != 0:
+        sys.exit(f"{p.name} failed (exit {r.returncode})")
+    print(f"({time.time() - t0:.0f}s)")

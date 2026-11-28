@@ -64,3 +64,6 @@ logs/
 # OS
 .DS_Store
 desktop.ini
+
+# trained model (re-created by experiments/03)
+results/models/
